@@ -1,0 +1,42 @@
+module "vpc" {
+  source = "github.com/binhphuongit/terraform-vngcloud-vpc?ref=v1.0.0"
+
+  project_id = var.project_id
+  vpc_name   = "prod-vpc"
+  vpc_cidr   = "10.0.0.0/16"
+
+  subnets = {
+    public_subnet = {
+      name = "public-subnet"
+      cidr = "10.0.235.0/24"
+    }
+    private_subnet = {
+      name = "private-subnet"
+      cidr = "10.0.237.0/24"
+    }
+    database_subnet = {
+      name = "database-subnet"
+      cidr = "10.0.238.0/24"
+    }
+    open_subnet = {
+      name = "open-subnet"
+      cidr = "10.0.239.0/24"
+    }
+    soc_subnet = {
+      name = "soc-subnet"
+      cidr = "10.28.236.0/24"
+    }
+  }
+}
+
+output "vpc_id" {
+  value = module.vpc.vpc_id
+}
+
+output "subnet_ids" {
+  value = module.vpc.subnet_ids
+}
+
+output "subnet_cidrs" {
+  value = module.vpc.subnet_cidrs
+}
