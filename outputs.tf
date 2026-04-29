@@ -3,6 +3,11 @@ output "vpc_id" {
   value       = vngcloud_vserver_network.this.id
 }
 
+output "vpc_zone_id" {
+  description = "The zone ID of the VPC"
+  value       = vngcloud_vserver_network.this.zone_id
+}
+
 output "vpc_name" {
   description = "The name of the VPC"
   value       = vngcloud_vserver_network.this.name

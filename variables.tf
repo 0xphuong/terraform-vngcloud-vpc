@@ -23,11 +23,26 @@ variable "vpc_cidr" {
   }
 }
 
+variable "zone_id" {
+  description = "Zone ID for the VPC and subnets (e.g. HCM03-1A). Uses provider default if not set."
+  type        = string
+  default     = null
+}
+
+variable "route_table_default_id" {
+  description = "ID of the default route table to associate with the VPC."
+  type        = string
+  default     = null
+}
+
 variable "subnets" {
-  description = "Map of subnets to create. Key is a logical name, value contains name and cidr."
+  description = "Map of subnets to create. Key is a logical name, value contains subnet attributes."
   type = map(object({
-    name = string
-    cidr = string
+    name                      = string
+    cidr                      = string
+    zone_id                   = optional(string)
+    interface_acl_policy_uuid = optional(string)
+    route_table_uuid          = optional(string)
   }))
   default = {}
 

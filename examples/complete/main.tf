@@ -1,9 +1,10 @@
 module "vpc" {
-  source = "github.com/binhphuongit/terraform-vngcloud-vpc?ref=v1.0.0"
+  source = "github.com/0xphuong/terraform-vngcloud-vpc?ref=v1.1.0"
 
   project_id = var.project_id
   vpc_name   = "prod-vpc"
   vpc_cidr   = "10.0.0.0/16"
+  zone_id    = "HCM03-1A"
 
   subnets = {
     public_subnet = {

@@ -1,5 +1,5 @@
 module "vpc" {
-  source = "github.com/binhphuongit/terraform-vngcloud-vpc?ref=v1.0.0"
+  source = "github.com/0xphuong/terraform-vngcloud-vpc?ref=v1.1.0"
 
   project_id = var.project_id
   vpc_name   = "basic-vpc"
