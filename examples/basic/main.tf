@@ -7,12 +7,14 @@ module "vpc" {
 
   subnets = {
     public = {
-      name = "public-subnet"
-      cidr = "10.0.1.0/24"
+      name    = "public-subnet"
+      cidr    = "10.0.1.0/24"
+      zone_id = "HCM03-1A"
     }
     private = {
-      name = "private-subnet"
-      cidr = "10.0.2.0/24"
+      name    = "private-subnet"
+      cidr    = "10.0.2.0/24"
+      zone_id = "HCM03-1B"
     }
   }
 }

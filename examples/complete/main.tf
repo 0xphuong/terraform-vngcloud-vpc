@@ -8,24 +8,29 @@ module "vpc" {
 
   subnets = {
     public_subnet = {
-      name = "public-subnet"
-      cidr = "10.0.235.0/24"
+      name    = "public-subnet"
+      cidr    = "10.0.235.0/24"
+      zone_id = "HCM03-1A"
     }
     private_subnet = {
-      name = "private-subnet"
-      cidr = "10.0.237.0/24"
+      name    = "private-subnet"
+      cidr    = "10.0.237.0/24"
+      zone_id = "HCM03-1A"
     }
     database_subnet = {
-      name = "database-subnet"
-      cidr = "10.0.238.0/24"
+      name    = "database-subnet"
+      cidr    = "10.0.238.0/24"
+      zone_id = "HCM03-1B"
     }
     open_subnet = {
-      name = "open-subnet"
-      cidr = "10.0.239.0/24"
+      name    = "open-subnet"
+      cidr    = "10.0.239.0/24"
+      zone_id = "HCM03-1B"
     }
     soc_subnet = {
-      name = "soc-subnet"
-      cidr = "10.28.236.0/24"
+      name    = "soc-subnet"
+      cidr    = "10.28.236.0/24"
+      zone_id = "HCM03-1A"
     }
   }
 }
